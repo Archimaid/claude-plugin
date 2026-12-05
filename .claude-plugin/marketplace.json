@@ -5,13 +5,13 @@
     "url": "https://archimaid.org"
   },
   "metadata": {
-    "description": "Claude Code plugins for Archimaid, ArchiMate® 3.2 diagrams for Mermaid"
+    "description": "Claude Code skills for Archimaid, ArchiMate® 3.2 diagrams and shared architecture repositories"
   },
   "plugins": [
     {
       "name": "archimaid",
       "source": "./",
-      "description": "Write, validate and render ArchiMate® 3.2 diagrams as Mermaid text",
+      "description": "Model, validate and render ArchiMate® diagrams and maintain shared architecture repositories",
       "category": "documentation"
     }
   ]

@@ -1,6 +1,6 @@
 # Archimaid examples
 
-Valid `archimate-beta` diagrams to start from. Each one passes `archimaid validate`.
+Valid `archimate-beta` diagrams from Archimaid 0.3.0. Each one passes `archimaid validate`.
 
 ## Order management
 
@@ -132,4 +132,34 @@ archimate-beta
   note review "Confirm retry behaviour\nwith the billing team" on suite
   note handoff "Billing receives the order\nafter payment is confirmed."
   billing --- handoff
+```
+
+## Custom layout
+
+Pinned positions, nested elements and relationship anchors.
+
+```mermaid
+archimate-beta
+  layout custom
+  accTitle: Order fulfilment with pinned positions
+  accDescr: A fulfilment clerk performs the fulfil order process, which the order service serves. The order management component, containing billing, realizes the order service.
+
+  element businessRole clerk "Fulfilment clerk"
+  element businessProcess fulfil "Fulfil order"
+  element applicationService orders "Order service"
+  element applicationComponent oms "Order management" {
+    element applicationComponent billing "Billing"
+  }
+  clerk @==> fulfil
+  orders --> fulfil
+  oms ..|> orders
+
+  positions {
+    clerk at 0 0
+    fulfil at 10 0 size 9x3
+    orders at 10 8
+    oms at 8 14
+    billing at 1 0
+    orders --> fulfil from T to B
+  }
 ```
