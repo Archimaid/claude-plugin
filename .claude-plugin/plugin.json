@@ -1,7 +1,7 @@
 {
   "name": "archimaid",
   "displayName": "Archimaid",
-  "version": "0.3.0",
+  "version": "0.3.2",
   "description": "Model, validate, query and render ArchiMate® 3.2 diagrams and shared architecture repositories with Archimaid. Includes syntax and repository skills plus /archimaid:diagram and /archimaid:validate.",
   "author": {
     "name": "Archimaid",
