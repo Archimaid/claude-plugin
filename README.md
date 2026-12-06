@@ -9,7 +9,7 @@ Write ArchiMate® 3.2 diagrams and maintain shared architecture repositories wit
 /plugin install archimaid@archimaid
 ```
 
-You need Node.js 22.12 or later and Archimaid 0.3.1 or later for these language and repository instructions. Claude uses your project's installed Archimaid version and lockfile. Standalone diagrams use `archimaid validate`; shared models and views use `archimaid repository validate`. All three source headers remain experimental during 0.x releases.
+You need Node.js 22.12 or later and Archimaid 0.3.2 or later for these language and repository instructions. Claude uses your project's installed Archimaid version and lockfile. Standalone diagrams use `archimaid validate`; shared models and views use `archimaid repository validate`. All three source headers remain experimental during 0.x releases.
 
 ## What you get
 
@@ -34,7 +34,7 @@ Both folders under `skills/` follow the [Agent Skills](https://agentskills.io) f
 
 ## Maintaining
 
-Both skills follow the [Archimaid 0.3.1 package](https://github.com/Archimaid/archimaid/tree/v0.3.1/skills). Their modelling and repository instructions match the packaged skills; only reference links are adapted for this plugin. The syntax reference and example diagrams live under `skills/archimaid-syntax/references/`; the complete repository/CLI reference lives under `skills/archimaid-repository/references/`. Images and the executable shared-model example link to the pinned upstream release.
+Both skills follow the [Archimaid 0.3.2 package](https://github.com/Archimaid/archimaid/tree/v0.3.2/skills). Their modelling and repository instructions match the packaged skills; only reference links are adapted for this plugin. The syntax reference and example diagrams live under `skills/archimaid-syntax/references/`; the complete repository/CLI reference lives under `skills/archimaid-repository/references/`. Images and the executable shared-model example link to the pinned upstream release.
 
 The plugin ships Markdown, JSON and PNG files only, because the Claude directory accepts other file types only from Verified organizations. When synchronizing a release, update both skills, their references and pinned upstream links, then bump `version` in `.claude-plugin/plugin.json`. Validate examples using that Archimaid version and check local reference links after adapting them.
 

@@ -2,16 +2,37 @@
 
 Archimaid separates canonical model definitions from curated and dynamic views. Model and view semantics are browser-independent; the Node-only repository adapter loads local files. Studio can use the same semantics through its interface.
 
-These features are included in Archimaid 0.3.1. Model and view headers remain experimental during 0.x releases. Install Archimaid in your architecture repository and commit its package manifest and lockfile alongside the model:
+These features are included in Archimaid 0.3.2. Model and view headers remain experimental during 0.x releases. Install Archimaid in your architecture repository and commit its package manifest and lockfile alongside the model:
 
 ```sh
-npm install --save-dev --save-exact archimaid@0.3.1 mermaid@^12.3.0
+npm install --save-dev --save-exact archimaid@0.3.2 mermaid@^12.3.0
 npx --no-install archimaid repository validate . --format github
 ```
 
 During engine development, build the Archimaid software checkout with `npm ci` and `npm run build`, then invoke `node dist/cli.js` from that checkout or use its absolute path from another repository. No server or database is required.
 
 For agent-assisted work, use [archimaid-repository](../SKILL.md) for structure, reuse and change workflows, and [archimaid-syntax](../../archimaid-syntax/SKILL.md) for model and view edits. The repository skill explicitly builds on the syntax skill.
+
+## Start a repository
+
+```sh
+npx archimaid init my-architecture
+```
+
+`init` creates the directory when needed and writes a repository that validates as is:
+
+| Path | Contents |
+| --- | --- |
+| `archimaid.json` | Manifest version 1 selecting `model` and `views` |
+| `model/<layer>/<layer>.mmd` | One file for each of `strategy`, `business`, `application`, `technology`, `motivation` and `implementation`, with a small example |
+| `views/overview.mmd` | A view of the example elements |
+| `README.md` | What the repository is, with an npm version badge for Archimaid |
+| `AGENTS.md` | Layout and checks for coding agents, pointing at the skills in `node_modules/archimaid/skills/` |
+| `package.json` | Pins the Archimaid version that ran `init`, with a `validate` script |
+| `.gitignore` | Ignores `node_modules/` |
+| `.github/workflows/architecture.yml` | The workflow from [Continuous integration](#continuous-integration); `--no-ci` leaves it out |
+
+The layer folders and keeping each relationship in the file of its source element are conventions; validation does not check them, and any layout the manifest selects works. Physical elements go in `technology`. `init` refuses a directory that already has `archimaid.json`, never overwrites a file, and lists the files it kept. When a `package.json` already exists it prints the install command instead. It does not run `git init` or `npm install`.
 
 ## Manifest version 1
 
@@ -69,7 +90,7 @@ if (result.repository) {
 }
 ```
 
-The repository adapter is Node-only. Its result has optional `repository`, optional canonical `root`, the sources whose checks ran in `files`, and `diagnostics`. A successful repository includes its canonical root/manifest path, normalized manifest, semantic model/source map, and resolved views keyed by portable repository-relative path. Semantic diagnostic filenames and source spans use those relative paths; the CLI resolves them to absolute files for diagnostics from any working directory.
+The repository adapter is Node-only. Its result has optional `repository`, optional canonical `root`, the sources whose checks ran in `files`, and `diagnostics`. A successful repository includes its canonical root/manifest path, normalized manifest, semantic model/source map, and resolved views keyed by portable repository-relative path. Semantic diagnostic filenames and source spans use those relative paths; the CLI reports them relative to the current working directory, like `archimaid validate`, so GitHub annotations resolve when it runs from the workspace root.
 
 For browser hosts, import `validateArchiMateModel`, `resolveArchiMateView` and `serializeArchiMate` from `archimaid/language` and supply text directly. `serializeArchiMate` expects a validated diagram model, preserves its array order and does not mutate canonical objects. Quoted text, empty descriptions/tooltips, access modes, directed associations, layout defaults and source strings containing literal percent signs round-trip through the parser. The existing Mermaid renderer consumes either a resolved model through a host integration or a compiled standalone diagram; unresolved view text cannot discover its repository inside Mermaid.
 

@@ -1,6 +1,6 @@
 # Archimaid examples
 
-Valid `archimate-beta` diagrams targeting Archimaid 0.3.1. Each one passes `archimaid validate`.
+Valid `archimate-beta` diagrams targeting Archimaid 0.3.2. Each one passes `archimaid validate`.
 
 ## Order management
 
