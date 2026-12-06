@@ -1,6 +1,6 @@
 # Archimaid examples
 
-Valid `archimate-beta` diagrams from Archimaid 0.3.0. Each one passes `archimaid validate`.
+Valid `archimate-beta` diagrams targeting Archimaid 0.3.1. Each one passes `archimaid validate`.
 
 ## Order management
 
@@ -8,7 +8,7 @@ Assignment, realization, serving and read access.
 
 ```mermaid
 archimate-beta
-  direction LR
+  layout auto
   accTitle: Application support for order fulfilment
 
   element businessProcess fulfil "Fulfil order"
@@ -26,11 +26,11 @@ archimate-beta
 
 ## Cross-layer relationships
 
-Architecture layout with nested claims processing.
+Auto layout with nested claims processing.
 
 ```mermaid
 archimate-beta
-  layout architecture
+  layout auto
   title: ArchiMate Cross-Layer Relationships
   accTitle: ArchiMate cross-layer relationships
   accDescr: ArchiSurance's claims process and the business, application, and technology elements that support it.
@@ -113,7 +113,7 @@ Composition, attached and standalone notes, and cross-boundary flows.
 
 ```mermaid
 archimate-beta
-  direction LR
+  layout auto
   accTitle: Order management components
   accDescr: An order management suite contains two application components. Notes annotate the suite and its handoff.
 

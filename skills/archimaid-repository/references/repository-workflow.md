@@ -2,10 +2,10 @@
 
 Archimaid separates canonical model definitions from curated and dynamic views. Model and view semantics are browser-independent; the Node-only repository adapter loads local files. Studio can use the same semantics through its interface.
 
-These features are included in Archimaid 0.3.0. Model and view headers remain experimental during 0.x releases. Install Archimaid in your architecture repository and commit its package manifest and lockfile alongside the model:
+These features are included in Archimaid 0.3.1. Model and view headers remain experimental during 0.x releases. Install Archimaid in your architecture repository and commit its package manifest and lockfile alongside the model:
 
 ```sh
-npm install --save-dev --save-exact archimaid@0.3.0 mermaid@^12.3.0
+npm install --save-dev --save-exact archimaid@0.3.1 mermaid@^12.3.0
 npx --no-install archimaid repository validate . --format github
 ```
 
@@ -150,7 +150,7 @@ archimate-view-beta
   title: Customer Management applications
   include query "type = applicationComponent and property.domain = 'Customer Management'"
   include sales
-  layout architecture
+  layout auto
 ```
 
 Queries in views select elements; canonical relationships between the selected endpoints follow the existing inclusion/exclusion rules. Curated includes can coexist with queries and remain idempotent. Query membership is recalculated when the repository is loaded or the view is resolved, so new/updated canonical properties appear on rebuilding. Invalid queries fail repository validation and block compilation. Query source spans are available in `sources.queries`; an element selected by a query points to that query text in the include map. A canonical element literally named `query` still works with `include query` on its own line.
